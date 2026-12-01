@@ -511,42 +511,10 @@ async function takeScreenShots2(body) {
             );
           }
         } else if (task.type === "DUMMYVALUE") {
-          // we have a task and fullPropertyRecord, now we can process the WaterURL type
+
+         console.log("DUMMYVALUE task type detected, skipping processing for this task."); 
 
           console.log("body:", body);
-          // const filterObj = body.filterObj || {};
-          /* const filterObj = { $or: [{ WaterURL: "" }, { ContourURL: "" }] };
-            const num = body.num || 30;
-            console.log(filterObj);
-
-            mongoClient = createMongoClient("sethProp");
-            await mongoClient.connect();
-            logMongoClientState(mongoClient, "Connected in processSethProp");
-            const database = mongoClient.db(MONGO_DB_NAME);
-            let collection = database.collection("alcornBucket");
-
-            let response = await fetchMongoDBData(filterObj, collection);
-            let properties = response.documents;
-            if (!properties || !properties.length) {
-              console.log("No properties to process");
-              return;
-            }
-
-            properties = properties.slice(0, num || properties.length);
-            const data = await refreshDropboxToken();
-            const dropboxToken = data.access_token;
-            const dbx = new Dropbox({ accessToken: dropboxToken });
-
-            browser = await launchBrowser();
-            const context = await browser.newContext({
-              permissions: ["geolocation"],
-              geolocation: {
-                latitude: 34.8985,
-                longitude: -88.5952,
-              },
-              javaScriptEnabled: true,
-            });
- */
           const page = await context.newPage();
           const loggedInPage = await login(page);
           await new Promise((resolve) => setTimeout(resolve, 15000));
